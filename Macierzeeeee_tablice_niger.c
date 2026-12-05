@@ -98,6 +98,7 @@ void mnozenie(int a, int b, float A[MAX_ROZMIAR][MAX_ROZMIAR], float B[MAX_ROZMI
             }
         }
     }
+    //67676767676767
 
     for (int i = 0; i < a; i++) {
         for (int j = 0; j < b; j++) {
