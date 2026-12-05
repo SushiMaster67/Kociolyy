@@ -1,5 +1,7 @@
 #pragma once
 
+#include<time.h>
+
 #define RODZAJE_BLEDOW 6
 #define BLAD_ANOMALIA 0
 #define BLAD_TEMP 1
