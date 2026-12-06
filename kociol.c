@@ -1,5 +1,6 @@
 
-
+include<stdlib.h> //dla rand() w funckji szumu
+#include "kociol.h"
 
 void Init_kotlow(Kociol kotly[], int ilosc_kotlow){
 	for (int i = 0; i < ilosc_kotlow; i++) {
@@ -29,13 +30,13 @@ void Init_kotlow(Kociol kotly[], int ilosc_kotlow){
 		kotly[i].alarm_press = 2767  + i * 67;
 	}
 
-	void Temperature_generator(Kociol * k) {
+	void Temperature_generator(Kociol* k) {
 		switch (k->id) {
 		case 1: {
 			if (k->heater_status == 1) {
 				if (k->temperature + 18 < k->alarm_temp) {
 					k->temperature += 18;
-				else:
+				else
 				{
 					k->temperature -= 20;
 					k->heater_status = 0;
@@ -73,8 +74,8 @@ void Init_kotlow(Kociol kotly[], int ilosc_kotlow){
 			}
 			break;
 		}
-			
-		
+
+
 		case 3: {
 			if (k->heater_status == 1) {
 				if (k->temperature + 28 < k->alarm_temp) {
@@ -102,35 +103,91 @@ void Init_kotlow(Kociol kotly[], int ilosc_kotlow){
 	void Pressure_generator(Kociol* k) {
 		switch (k->id) {
 		case 1: {
-			if (k->heater_status == 1)
-				k->temperature += 18;
-			else:
-			k->temperature -= 20;
+			if (k->heater_status == 1) {
+				if (k->pressure + // < k->alarm_press) {
+					k->pressure += //;
+				else
+				{
+					k->pressure -= //;
+						k->heater_status = 0;
+				}
+			}
+		}
+			else if (k->heater_status == 0) {
+			if (k->pressure - // > //(press odbicia dla tego kotla) )
+				k->pressure -= //;
+			else {
+				k->pressure += //;
+					k->heater_status = 1;
+			}
+			}
 			break;
 		}
 		case 2: {
-			if (k->heater_status == 1)
-				k->temperature += 22;
-			else:
-			k->temperature -= 20;
-			break
-			
-		}
-		case 3: {
-			if (k->heater_status == 1)
-				k->temperature += 27;
-			else:
-			k->temperature -= 20;
+			if (k->heater_status == 1) {
+				if (k->pressure + // < k->alarm_press) {
+					k->pressure += //;
+				else
+				{
+					k->pressure -= //;
+						k->heater_status = 0;
+				}
+			}
+
+			else if (k->heater_status == 0) {
+				if (k->pressure - // > //(press odbicia dla tego kotla) )
+					k->pressure -= //;
+				else {
+					k->pressure += //;
+						k->heater_status = 1;
+				}
+			}
 			break;
 		}
+		case 3: {
+			if (k->heater_status == 1) {
+				if (k->pressure + // < k->alarm_press) {
+					k->pressure += //;
+				else
+				{
+					k->pressure -= //;
+						k->heater_status = 0;
+				}
+			}
+			else if (k->heater_status == 0) {
+				if (k->pressure - // > //(press odbicia dla tego kotla) )
+					k->pressure -= //;
+				else {
+					k->pressure += //;
+						k->heater_status = 1;
+				}
+			}
+			break;
 		}
-	}
+			  unsigned int Dodaj_szum( unsigned int sygnal) {		// wywolamy ja 2 razy w mainie dal pressa i temp 
+				unsigned int szum = 0;	
+
+
+				  return szum;
+			  }
+			  unsigned int Filtr_szum(using int ostatnie_pomiar[FILTR_POMIARY], unsigned int nowy_pomiar) { // wywolamy ja 2 razy w mainie dal pressa i temp tez
+
+
+				  return nowy_pomiar;
+			  }
+
+/*
+
+w press generator // - wpiszemy tam dane jakos uzaelaniac to wspolczynnikiem przy temp kotla danego czy cso zeby byla ta f kwadratowa czy huj wie
 
 
 
 
 
 
+
+*/
+	
 
 
 

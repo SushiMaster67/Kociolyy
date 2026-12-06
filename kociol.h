@@ -50,4 +50,5 @@ typedef struct {
 
 
 
-
+void Temperature_generator(Kociol* k);
+void Pressure_generator(Kociol* k);
