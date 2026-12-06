@@ -29,17 +29,103 @@ void Init_kotlow(Kociol kotly[], int ilosc_kotlow){
 		kotly[i].alarm_press = 2767  + i * 67;
 	}
 
-	unsigned int Temperature_generator( Kociol *k){
-		switch(k->id){
+	void Temperature_generator(Kociol * k) {
+		switch (k->id) {
 		case 1: {
-			kotly[i].temperature += 60 * t
+			if (k->heater_status == 1) {
+				if (k->temperature + 18 < k->alarm_temp) {
+					k->temperature += 18;
+				else:
+				{
+					k->temperature -= 20;
+					k->heater_status = 0;
+				}
+				}
+			}
+			else if (k->heater_status == 0) {
+				if (k->temperature - 20 > //(temp odbicia dla tego kotla) )
+					k->temperature -= 20;
+				else {
+					k->temperature += 18;
+					k->heater_status = 1;
+				}
+			}
+			break;
 		}
 		case 2: {
+			if (k->heater_status == 1) {
+				if (k->temperature + 23 < k->alarm_temp) {
+					k->temperature += 23;
+				else:
+				{
+					k->temperature -= 20;
+					k->heater_status = 0;
+				}
+				}
+			}
+			else if (k->heater_status == 0) {
+				if (k->temperature - 20 > //(temp odbicia dla tego kotla) )
+					k->temperature -= 20;
+				else {
+					k->temperature += 23;
+					k->heater_status = 1;
+				}
+			}
+			break;
+		}
+			
+		
+		case 3: {
+			if (k->heater_status == 1) {
+				if (k->temperature + 28 < k->alarm_temp) {
+					k->temperature += 28;
+				else:
+				{
+					k->temperature -= 20;
+					k->heater_status = 0;
+				}
+				}
 
+				else if (k->heater_status == 0) {
+					if (k->temperature - 20 > //(temp odbicia dla tego kotla) )
+						k->temperature -= 20;
+					else {
+						k->temperature += 28;
+						k->heater_status = 1;
+					}
+				}
+			}
+			break;
+		}
+		}
+	}
+	void Pressure_generator(Kociol* k) {
+		switch (k->id) {
+		case 1: {
+			if (k->heater_status == 1)
+				k->temperature += 18;
+			else:
+			k->temperature -= 20;
+			break;
+		}
+		case 2: {
+			if (k->heater_status == 1)
+				k->temperature += 22;
+			else:
+			k->temperature -= 20;
+			break
+			
 		}
 		case 3: {
-
+			if (k->heater_status == 1)
+				k->temperature += 27;
+			else:
+			k->temperature -= 20;
+			break;
 		}
+		}
+	}
+
 
 
 
