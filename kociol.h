@@ -52,3 +52,8 @@ typedef struct {
 
 void Temperature_generator(Kociol* k);
 void Pressure_generator(Kociol* k);
+void Init_kotlow(Kociol kotly[], int ilosc_kotlow);
+unsigned int Dodaj_szum(unsigned int sygnal);
+unsigned int Filtr_szum(unsigned int ostatnie_pomiar[FILTR_POMIARY], unsigned int nowy_pomiar);
+
+

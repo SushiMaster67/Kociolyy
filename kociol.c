@@ -2,7 +2,7 @@
 include<stdlib.h> //dla rand() w funckji szumu
 #include "kociol.h"
 
-void Init_kotlow(Kociol kotly[], int ilosc_kotlow){
+void Init_kotlow(Kociol kotly[], int ilosc_kotlow) {
 	for (int i = 0; i < ilosc_kotlow; i++) {
 		kotly[i] = (Kociol){ 0 };
 		kotly[i].id = i + 1;
@@ -27,26 +27,28 @@ void Init_kotlow(Kociol kotly[], int ilosc_kotlow){
 		kotly[i].min_pressure = MAKS_ZAKRES_POM;
 		kotly[i].max_pressure = 1;
 		kotly[i].alarm_temp = 3567 + i * 167;
-		kotly[i].alarm_press = 2767  + i * 67;
+		kotly[i].alarm_press = 2767 + i * 67;
 	}
-
+}
 	void Temperature_generator(Kociol* k) {
 		switch (k->id) {
 		case 1: {
 			if (k->heater_status == 1) {
 				if (k->temperature + 18 < k->alarm_temp) {
 					k->temperature += 18;
+				}
 				else
 				{
 					k->temperature -= 20;
 					k->heater_status = 0;
 				}
-				}
+				
 			}
 			else if (k->heater_status == 0) {
 				if (k->temperature - 20 > //(temp odbicia dla tego kotla) )
 					k->temperature -= 20;
-				else {
+				else 
+				{
 					k->temperature += 18;
 					k->heater_status = 1;
 				}
@@ -57,13 +59,14 @@ void Init_kotlow(Kociol kotly[], int ilosc_kotlow){
 			if (k->heater_status == 1) {
 				if (k->temperature + 23 < k->alarm_temp) {
 					k->temperature += 23;
+				}
 				else:
 				{
 					k->temperature -= 20;
 					k->heater_status = 0;
 				}
 				}
-			}
+			
 			else if (k->heater_status == 0) {
 				if (k->temperature - 20 > //(temp odbicia dla tego kotla) )
 					k->temperature -= 20;
@@ -78,15 +81,14 @@ void Init_kotlow(Kociol kotly[], int ilosc_kotlow){
 
 		case 3: {
 			if (k->heater_status == 1) {
-				if (k->temperature + 28 < k->alarm_temp) {
+				if (k->temperature + 28 < k->alarm_temp) 
 					k->temperature += 28;
-				else:
+				else
 				{
 					k->temperature -= 20;
 					k->heater_status = 0;
 				}
 				}
-
 				else if (k->heater_status == 0) {
 					if (k->temperature - 20 > //(temp odbicia dla tego kotla) )
 						k->temperature -= 20;
@@ -95,7 +97,7 @@ void Init_kotlow(Kociol kotly[], int ilosc_kotlow){
 						k->heater_status = 1;
 					}
 				}
-			}
+			
 			break;
 		}
 		}
@@ -112,13 +114,12 @@ void Init_kotlow(Kociol kotly[], int ilosc_kotlow){
 						k->heater_status = 0;
 				}
 			}
-		}
 			else if (k->heater_status == 0) {
 			if (k->pressure - // > //(press odbicia dla tego kotla) )
 				k->pressure -= //;
 			else {
 				k->pressure += //;
-					k->heater_status = 1;
+				k->heater_status = 1;
 			}
 			}
 			break;
@@ -137,9 +138,10 @@ void Init_kotlow(Kociol kotly[], int ilosc_kotlow){
 			else if (k->heater_status == 0) {
 				if (k->pressure - // > //(press odbicia dla tego kotla) )
 					k->pressure -= //;
-				else {
+				else 
+				{
 					k->pressure += //;
-						k->heater_status = 1;
+					k->heater_status = 1;
 				}
 			}
 			break;
@@ -151,7 +153,7 @@ void Init_kotlow(Kociol kotly[], int ilosc_kotlow){
 				else
 				{
 					k->pressure -= //;
-						k->heater_status = 0;
+					k->heater_status = 0;
 				}
 			}
 			else if (k->heater_status == 0) {
@@ -159,7 +161,7 @@ void Init_kotlow(Kociol kotly[], int ilosc_kotlow){
 					k->pressure -= //;
 				else {
 					k->pressure += //;
-						k->heater_status = 1;
+					k->heater_status = 1;
 				}
 			}
 			break;
@@ -170,7 +172,7 @@ void Init_kotlow(Kociol kotly[], int ilosc_kotlow){
 
 				  return szum;
 			  }
-			  unsigned int Filtr_szum(using int ostatnie_pomiar[FILTR_POMIARY], unsigned int nowy_pomiar) { // wywolamy ja 2 razy w mainie dal pressa i temp tez
+			  unsigned int Filtr_szum(unsigned int ostatnie_pomiar[FILTR_POMIARY], unsigned int nowy_pomiar) { // wywolamy ja 2 razy w mainie dal pressa i temp tez
 
 
 				  return nowy_pomiar;
