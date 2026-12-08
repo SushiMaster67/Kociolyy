@@ -31,13 +31,53 @@ void Zmien_stan_procesu(Kociol* k, int nowy_stan, int ilosc_kotlow) {
 }
 
 void Sprawdz_Zdarzenie(Kociol* k, Zdarzenia historia[], int* liczba_zdarzen, time_t czas_sym) {
-	int aktualny_blad[RODZAJE_BLEDOW] 	
-		for (int o = 0; o < RODZAJE_BLEDOW; o++)
-		{
-			if (aktualny_blad[o] != k.prev_czyblad[o])
-			{
-				if()
+	int aktualny_blad[RODZAJE_BLEDOW] = { 0 };
+	if (k->proces_status == 0 && (k->temperature >= k->alarm_temp || k->pressure >= k->alarm_pressure))
+	{
+		aktualny_blad[BLAD_ANOMALIA] = 1;
+	}
+	if (k->brak_obecnosci == 1)
+	{
+		aktualny_blad[BLAD_BRAK_OBECNOSCI] = 1;
+	}
+	if(k->zamkniety_zawor == 0)
+	{
+		aktualny_blad[BLAD_ZAMKNIETY_ZAWOR] = 1;
+	}
+	if (k->zamknieta_klapa == 0)
+	{
+		aktualny_blad[BLAD_ZAMKNIETA_KLAPA] = 1;
+	}
+	if (k->temperature >= k->alarm_temp)
+	{
+		aktualny_blad[BLAD_TEMP] = 1;
+	}
+	if (k->pressure >= k->alarm_pressure)
+	{
+		aktualny_blad[BLAD_PRESSURE] = 1;
+	}
 
+	
+	for (int o = 0; o < RODZAJE_BLEDOW; o++)
+	{
+		if (aktualny_blad[o] != k.prev_czyblad[o])
+		{
+			if (aktualny_blad[o] == 1)
+				{
+				k->bledy[o]++;
+				historia[*liczba_zdarzen].czas = czas_sym;
+				historia[*liczba_zdarzen].id_kotla = k->id;
+				historia[*liczba_zdarzen].
+				historia[*liczba_zdarzen].z
+
+					
+				
+				}
+				else if (aktualny_blad[o] == 0)
+				{
+
+				
+				}
 
 
 
@@ -60,13 +100,6 @@ void Sprawdz_Zdarzenie(Kociol* k, Zdarzenia historia[], int* liczba_zdarzen, tim
 
 
 }
-
-
-
-
-
-
-
 
 
 
