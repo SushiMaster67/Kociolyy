@@ -85,7 +85,7 @@ void Sprawdz_Zdarzenie(Kociol* k, Zdarzenia historia[], int* liczba_zdarzen, tim
 
 
 		}
-	/}
+	}
 
 
 

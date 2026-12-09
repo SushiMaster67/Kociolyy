@@ -166,13 +166,16 @@ void Init_kotlow(Kociol kotly[], int ilosc_kotlow) {
 			}
 			break;
 		}
-			  unsigned int Dodaj_szum( unsigned int sygnal) {		// wywolamy ja 2 razy w mainie dal pressa i temp 
-				unsigned int szum = 0;	
-
-
-				  return szum;
-			  }
-			  unsigned int Filtr_szum(unsigned int ostatnie_pomiar[FILTR_POMIARY], unsigned int nowy_pomiar) { // wywolamy ja 2 razy w mainie dal pressa i temp tez
+			unsigned int Dodaj_szum( unsigned int sygnal, Kociol* k );		// porownamy w main teazniejsza temp oraz do tej fuc nkji i ona zwroci zaszumione ai potem to samo z filtrem wywolamy ja 2 razy w mainie dal pressa i temp 
+			{
+				
+				double szum = 0;	
+				double procszum = ((double)rand() / RAND_MAX) * 6.0 - 3.0; // zmiennoprzecinkowa od -3 do 3
+				szum = sygnal * procszum;
+				
+				return sygnal + szum;;
+			}
+			unsigned int Filtr_szum(unsigned int ostatnie_pomiar[FILTR_POMIARY], unsigned int nowy_pomiar) { // wywolamy ja 2 razy w mainie dal pressa i temp tez
 
 
 				  return nowy_pomiar;
