@@ -57,7 +57,6 @@ void Sprawdz_Zdarzenie(Kociol* k, Zdarzenia historia[], int* liczba_zdarzen, tim
 		aktualny_blad[BLAD_PRESSURE] = 1;
 	}
 
-	
 	for (int o = 0; o < RODZAJE_BLEDOW; o++)
 	{
 		if (aktualny_blad[o] != k.prev_czyblad[o])
@@ -67,24 +66,17 @@ void Sprawdz_Zdarzenie(Kociol* k, Zdarzenia historia[], int* liczba_zdarzen, tim
 				k->bledy[o]++;
 				historia[*liczba_zdarzen].czas = czas_sym;
 				historia[*liczba_zdarzen].id_kotla = k->id;
-				historia[*liczba_zdarzen].
-				historia[*liczba_zdarzen].z
-
-					
-				
-				}
-				else if (aktualny_blad[o] == 0)
-				{
-
-				
-				}
-
-
-
-
-
-
-
+				historia[*liczba_zdarzen].typ_zdarzenia = o;
+				historia[*liczba_zdarzen].czy_poczatek = 1;
+				(*liczba_zdarzen)++;
+			}
+			else if (aktualny_blad[o] == 0)
+			{
+				historia[*liczba_zdarzen].czas = czas_sym;
+				historia[*liczba_zdarzen].id_kotla = k->id;
+				historia[*liczba_zdarzen].typ_zdarzenia = o;
+				historia[*liczba_zdarzen].czy_poczatek = 0;
+				(*liczba_zdarzen)++;
 			}
 			else
 			{
@@ -93,13 +85,7 @@ void Sprawdz_Zdarzenie(Kociol* k, Zdarzenia historia[], int* liczba_zdarzen, tim
 
 
 		}
-
-
-
-
-
-
-}
+	/}
 
 
 
