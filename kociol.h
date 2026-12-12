@@ -12,6 +12,8 @@
 #define MAKS_ZAKRES_POM 4095
 #define FILTR_POMIARY 3
 #define TEMP_OTOCZENIA 50
+#define ILOSC_KOTLOW 3
+#define MAX_ZDARZEN 5000
 
 
 typedef struct {
@@ -38,6 +40,9 @@ typedef struct {
 	unsigned long long suma_press;
 	int liczba_probek;
 	unsigned int temp_szczytowa;
+	unsigned int temp_filtr; // ostatnia zaszumiona i przefiltrowana temp
+	unsigned int press_filtr; // ostatnie zaszumione i przefiltrowane cisnienie
+	int uruchomienia; // liczba uruchomien kotla
 } Kociol;
 // nazwy funkcji napisane tak aby w (1/0) dla intow,
 // wynik '1' oznaczal pozytywna wiadomosc - dana czesc procesu w danym momencie dziala bez bledu :) 67
@@ -55,6 +60,8 @@ typedef struct {
 void Temperature_generator(Kociol* k);
 void Pressure_generator(Kociol* k);
 void Init_kotlow(Kociol kotly[], int ilosc_kotlow);
+void Nowy_cykl(Kociol* k);
+void Aktualizacja_statystyk(Kociol* k);
 unsigned int Dodaj_szum(unsigned int sygnal);
 unsigned int Filtr_szum(unsigned int ostatnie_pomiar[FILTR_POMIARY], unsigned int nowy_pomiar);
 
