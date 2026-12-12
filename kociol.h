@@ -11,6 +11,7 @@
 #define BLAD_ZAMKNIETA_KLAPA 5
 #define MAKS_ZAKRES_POM 4095
 #define FILTR_POMIARY 3
+#define TEMP_OTOCZENIA 50
 
 
 typedef struct {
@@ -36,6 +37,7 @@ typedef struct {
 	unsigned long long suma_temp;
 	unsigned long long suma_press;
 	int liczba_probek;
+	unsigned int temp_szczytowa;
 } Kociol;
 // nazwy funkcji napisane tak aby w (1/0) dla intow,
 // wynik '1' oznaczal pozytywna wiadomosc - dana czesc procesu w danym momencie dziala bez bledu :) 67
