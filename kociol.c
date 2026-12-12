@@ -1,5 +1,5 @@
 
-include<stdlib.h> //dla rand() w funckji szumu
+#include<stdlib.h> //dla rand() w funckji szumu
 #include "kociol.h"
 
 void Init_kotlow(Kociol kotly[], int ilosc_kotlow) {
@@ -166,15 +166,19 @@ void Init_kotlow(Kociol kotly[], int ilosc_kotlow) {
 			}
 			break;
 		}
-			unsigned int Dodaj_szum( unsigned int sygnal, Kociol* k );		// porownamy w main teazniejsza temp oraz do tej fuc nkji i ona zwroci zaszumione ai potem to samo z filtrem wywolamy ja 2 razy w mainie dal pressa i temp 
+			
+			  
+			  unsigned int Dodaj_szum( unsigned int sygnal);		// porownamy w main teazniejsza temp oraz do tej fuc nkji i ona zwroci zaszumione ai potem to samo z filtrem wywolamy ja 2 razy w mainie dal pressa i temp 
 			{
 				
-				double szum = 0;	
-				double procszum = ((double)rand() / RAND_MAX) * 6.0 - 3.0; // zmiennoprzecinkowa od -3 do 3
-				szum = sygnal * procszum;
-				
-				return sygnal + szum;;
-			}
+				  float szum = (rand() % 103) - 51; // losowa liczba z zakresu od -51 do 51
+				  int wynik = (int)sygnal + szum;
+				  if (wynik < 0) wynik = 0;
+				  if (wynik > MAKS_ZAKRES_POM) wynik = MAKS_ZAKRES_POM;
+				  return (unsigned int)wynik;
+			  }
+				 
+
 			unsigned int Filtr_szum(unsigned int ostatnie_pomiar[FILTR_POMIARY], unsigned int nowy_pomiar) { // wywolamy ja 2 razy w mainie dal pressa i temp tez
 
 
