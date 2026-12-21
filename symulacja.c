@@ -30,7 +30,7 @@ void Zmien_stan_procesu(Kociol* k, int nowy_stan, int ilosc_kotlow) {
 	}
 }
 
-void Sprawdz_Zdarzenie(Kociol* k, Zdarzenia historia[, int* liczba_zdarzen, time_t czas_sym) {
+void Sprawdz_Zdarzenie(Kociol* k, Zdarzenia historia[], int* liczba_zdarzen, time_t czas_sym) {
 	int aktualny_blad[RODZAJE_BLEDOW] = { 0 };
 
 	if (k->proces_status == 0 && (k->temp_filtr >= k->alarm_temp || k->press_filtr >= k->alarm_press)) { // proces wylaczony, ale temp lub cisnienie przekroczylo alarm
@@ -61,7 +61,7 @@ void Sprawdz_Zdarzenie(Kociol* k, Zdarzenia historia[, int* liczba_zdarzen, time
 				historia[*liczba_zdarzen].czas = czas_sym;
 				historia[*liczba_zdarzen].id_kotla = k->id;
 				historia[*liczba_zdarzen].typ_zdarzenia = i;
-				historia[*liczba zdarzen].czy_poczatek = aktualny_blad[i];
+				historia[*liczba_zdarzen].czy_poczatek = aktualny_blad[i];
 				(*liczba_zdarzen)++;
 			}
 			k->prev_czyblad[i] = aktualny_blad[i];		// aktualizacja poprzedniego stanu bledu
@@ -69,14 +69,14 @@ void Sprawdz_Zdarzenie(Kociol* k, Zdarzenia historia[, int* liczba_zdarzen, time
 	}
 }
 
-void Zamknij_zdarzenia(Kociol* k, Zdarzenia historia[, int* liczba_zdarzen, time_t czas_sym) {
+void Zamknij_zdarzenia(Kociol* k, Zdarzenia historia[], int* liczba_zdarzen, time_t czas_sym) {
 	for (int i = 0; i < RODZAJE_BLEDOW; i++) {
 		if (k->prev_czyblad[i] == 1 && *liczba_zdarzen < MAX_ZDARZEN) {
 			historia[*liczba_zdarzen].czas = czas_sym;
 			historia[*liczba_zdarzen].id_kotla = k->id;
-			historia[liczba_zdarzen].typ_zdarzenia = i;
+			historia[*liczba_zdarzen].typ_zdarzenia = i;
 			historia[*liczba_zdarzen].czy_poczatek = 0;
-			*(liczba_zdarzen)++;
+			(*liczba_zdarzen)++;
 		}
 		k->prev_czyblad[i] = 0;	// reset poprzedniego stanu bledu
 	}
@@ -105,7 +105,7 @@ void Losuj_plan_czujnikow(int ilosc_kotlow) {			// losowanie planu zdarzen dla k
 		for (int j = 0; j < 3; j++)
 		{
 			const OknoCzujnika* okno = &OKNA[i][j];		// pobranie okna dla danego czujnika
-			if (rand() % 100 < okno->prawdoprob) {		// sprawdzenie czy zdarzenie wystapi w tym cyklu
+			if (rand() % 100 < okno->prawdop) {		// sprawdzenie czy zdarzenie wystapi w tym cyklu
 				plan_start[i][j] = okno->od + rand() % (okno->koniec_okna - okno->od + 1);							// losowanie startu zdarzenia w oknie
 				plan_koniec[i][j] = plan_start[i][j] + okno->dl_min + rand() % (okno->dl_max - okno->dl_min + 1);	// losowanie konca zdarzenia w zakresie dl_min - dl_max
 				}

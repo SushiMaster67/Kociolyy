@@ -68,7 +68,7 @@ int main(int argc, char* argv[]) {
 				unsigned int p_szum = Dodaj_szum(p_czyste);
 				k->temp_filtr = Filtr_szum(k->ostatnie_temp, t_szum);
 				k->press_filtr = Filtr_szum(k->ostatnie_press, p_szum);
-				Aktualizuj_statystyki(k);          // <-- uzyj nazwy, ktora masz w kociol.c/.h
+				Aktualizacja_statystyk(k);          // <-- uzyj nazwy, ktora masz w kociol.c/.h
 
 				int przed = liczba_zdarzen;
 				Sprawdz_Zdarzenie(k, historia, &liczba_zdarzen, t);
